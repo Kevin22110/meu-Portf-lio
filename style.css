@@ -1,0 +1,232 @@
+:root {
+    --space-bg: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+    --neon-blue: #00d2ff;
+    --neon-purple: #9d50bb;
+    --text-white: #e0e0e0;
+    --glass: rgba(255, 255, 255, 0.05);
+    --transition: 0.3s ease;
+}
+
+/* Global */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: 'Poppins', sans-serif; 
+    background: var(--space-bg); 
+    color: var(--text-white); 
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Efeito de Estrelas */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 100px 150px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 80px, #ddd, rgba(0,0,0,0));
+    background-repeat: repeat; 
+    background-size: 250px 250px;
+    opacity: 0.3; 
+    z-index: -1;
+}
+
+.container { max-width: 1100px; margin: auto; padding: 0 20px; }
+.section { padding: 80px 0; }
+.text-center { text-align: center; }
+
+/* Grids */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: center; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 20px 0; }
+
+/* Navbar */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.logo { font-weight: 700; font-size: 1.5rem; }
+.logo span { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links a { color: #fff; text-decoration: none; font-size: 0.9rem; transition: var(--transition); }
+.nav-links a:hover { color: var(--neon-blue); }
+.menu-toggle { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+/* Hero Section Centralizada */
+.hero { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
+    padding: 100px 0; 
+    gap: 30px; 
+}
+
+.hero-content h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 20px; }
+.highlight { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0, 210, 255, 0.5); }
+
+#portfolio-image { 
+    width: 300px; 
+    height: 300px; 
+    border-radius: 50%; 
+    border: 4px solid var(--neon-blue); 
+    object-fit: cover; 
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.4);
+    transition: var(--transition);
+}
+#portfolio-image:hover { transform: scale(1.05); border-color: var(--neon-purple); }
+
+/* Botões */
+.btn { 
+    padding: 12px 30px; 
+    border-radius: 50px; 
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple)); 
+    color: white; 
+    text-decoration: none; 
+    border: none; 
+    cursor: pointer; 
+    display: inline-block; 
+    font-weight: 600;
+    transition: var(--transition);
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+.btn-outline { background: transparent; border: 2px solid var(--neon-blue); margin-left: 10px; }
+.btn-outline:hover { background: var(--neon-blue); color: #000; }
+
+/* Cards Genéricos */
+.info-card, .project-card, .contact-glass { 
+    background: var(--glass); 
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255,255,255,0.1); 
+    border-radius: 20px; 
+    padding: 25px; 
+}
+
+/* Skills */
+.skill { margin-bottom: 20px; }
+.bar { background: rgba(255,255,255,0.1); height: 10px; border-radius: 10px; margin-top: 8px; overflow: hidden; }
+.level { background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); height: 100%; border-radius: 10px; }
+
+/* Projetos - Imagens Corrigidas */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+    transition: var(--transition);
+}
+.project-card:hover { transform: translateY(-10px); }
+
+.project-img-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #000; /* Fundo escuro enquanto carrega */
+}
+
+.project-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: var(--transition);
+}
+.project-card:hover img { transform: scale(1.1); }
+
+.project-info { padding: 20px; }
+.project-buttons { display: flex; gap: 12px; margin-top: 15px; }
+
+.btn-sm { 
+    padding: 10px; 
+    border-radius: 8px; 
+    background: rgba(255,255,255,0.1); 
+    color: white; 
+    text-decoration: none; 
+    font-size: 0.85rem; 
+    flex: 1; 
+    text-align: center; 
+}
+.btn-demo { background: var(--neon-blue); color: #090a0f; font-weight: 700; }
+
+/* Feedback de Sucesso */
+.success-message { text-align: center; padding: 40px 20px; animation: fadeIn 0.5s ease; }
+.success-message i { font-size: 4rem; color: var(--neon-blue); margin-bottom: 20px; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade e Menu Mobile */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px; left: 0; width: 100%;
+        background: rgba(9, 10, 15, 0.98);
+        padding: 30px;
+        z-index: 100;
+        border-bottom: 1px solid var(--neon-blue);
+    }
+
+    .nav-links.active { display: flex; }
+    
+    .hero-content h1 { font-size: 2.2rem; }
+    #portfolio-image { width: 220px; height: 220px; }
+}
+
+/* Formulário de Contato */
+.contact-glass { max-width: 600px; margin: auto; }
+.contact-glass input, .contact-glass textarea { 
+    width: 100%; padding: 15px; margin-bottom: 15px; 
+    border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+    background: rgba(0,0,0,0.3); color: white; 
+}
+/* Container que segura a imagem do projeto */
+.project-img-container {
+    width: 100%;
+    height: 250px;           /* Altura fixa para todos os cards ficarem iguais */
+    background: #050505;     /* Fundo escuro para destacar o print */
+    display: flex;
+    justify-content: center; /* Centraliza a imagem horizontalmente */
+    align-items: center;     /* Centraliza a imagem verticalmente */
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Regra de Ouro para os Prints Reais */
+.project-screenshot {
+    max-width: 90%;          /* Não deixa a imagem encostar nas bordas */
+    max-height: 90%;         /* Mantém a imagem dentro da altura do container */
+    object-fit: contain;     /* GARANTE QUE A IMAGEM APAREÇA INTEIRA (sem cortes) */
+    border-radius: 8px;      /* Arredonda levemente as pontas do print */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Sombra para dar profundidade */
+    transition: transform 0.3s ease; /* Prepara para o efeito de hover */
+}
+
+/* Efeito ao passar o mouse no Card */
+.project-card:hover .project-screenshot {
+    transform: scale(1.08);  /* Dá um leve zoom no print quando passa o mouse */
+}
+
+/* Garante que a imagem de perfil (sua foto) continue centralizada e redonda */
+#portfolio-image {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    object-fit: cover;       /* Sua foto preenche o círculo sem achatar */
+    border: 4px solid var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+    display: block;
+    margin: 0 auto;          /* Centraliza a imagem no container */
+}
+
+/* Adicione ao final do style.css para melhorar a UX */
+.contact-glass input:focus, 
+.contact-glass textarea:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+    background: rgba(0,0,0,0.5);
+}

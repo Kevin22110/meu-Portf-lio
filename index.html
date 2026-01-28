@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev Portfólio | Space Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-space">
+    <header>
+        <nav class="navbar container">
+            <div class="logo">Meu<span>Portfolio</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#skills">Habilidades</a></li>
+                <li><a href="#projects">Projetos</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+            <i class="fas fa-bars menu-toggle"></i>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="home" class="hero">
+            <div class="hero-image">
+                <img src="https://i.ibb.co/4ww82TX2/IMG-122.webp" alt="Dev" id="portfolio-image">
+            </div>
+            <div class="hero-content">
+                <h1>Desenvolvedor <span class="highlight">Front-End</span></h1>
+                <p>Explorando o universo do código para criar interfaces estelares.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">Ver Projetos</a>
+                    <a href="#contact" class="btn btn-outline">Contato</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section grid-2">
+            <div>
+                <h2 class="section-title">Sobre Mim</h2>
+                <p>Sou um desenvolvedor front-end apaixonado por tecnologia, focado em interfaces modernas e acessíveis.</p>
+                <div class="about-info grid-2">
+                    <div class="info-card"><i class="fas fa-user-astronaut"></i> <p>Curitiba, PR</p></div>
+                    <div class="info-card"><i class="fas fa-code"></i> <p>Front-End Jr</p></div>
+                </div>
+            </div>
+            <div id="skills">
+                <h2 class="section-title">Tecnologias</h2>
+                <div class="skills-container">
+                    <div class="skill"><span>HTML/CSS</span><div class="bar"><div class="level" style="width:10%"></div></div></div>
+                    <div class="skill"><span>JavaScript</span><div class="bar"><div class="level" style="width:5%"></div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 class="section-title text-center">Projetos Recentes</h2>
+            
+            <div class="grid-3">
+                <div class="project-card">
+                    <div class="project-img-container">
+                         <img src="https://i.ibb.co/8D4q4jxd/Screenshot-20260126-174301-1.jpg" alt="Calculadora Digital" class="project-screenshot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Calculadora Digital</h3>
+                        <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">Aplicação funcional otimizada para Mobile</p>
+                        <div class="project-buttons">
+                            <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="calculadora.html" class="btn-sm btn-demo">Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="https://i.ibb.co/HDLGk0rj/Screenshot-20260126-180708-1.jpg" alt="Tela de Login" class="project-screenshot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Tela de Login</h3>
+                        <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">Interface moderna com design responsivo</p>
+                        <div class="project-buttons">
+                            <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="tela de login.html" class="btn-sm btn-demo">Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="https://i.ibb.co/6RDxqw4v/Screenshot-20260128-124505-1.jpg" alt="Previsão do Tempo" class="project-screenshot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Previsão do Tempo</h3>
+                        <p style="font-size: 0.8rem; opacity: 0.7; margin-bottom: 10px;">Consulta de API Weather em tempo real</p>
+                        <div class="project-buttons">
+                            <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
+                            <a href=" previsão do tempo.html" class="btn-sm btn-demo">Demo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Contato</h2>
+            <form action="https://formspree.io/f/SEU_ID_AQUI" method="POST" id="contactForm" class="contact-glass">
+                <input type="text" name="nome" placeholder="Nome" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <textarea name="mensagem" placeholder="Sua mensagem..." rows="4" required></textarea>
+                
+                <input type="hidden" name="_subject" value="Novo contato do Portfólio!">
+                
+                <button type="submit" class="btn">Lançar Mensagem</button>
+            </form>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;800&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="previsão.css">
+  <title>Previsão do Tempo</title>
+</head>
+<body>
+  <div class="caixa-maior">
+    <div class="caixa-input">
+        <input class="input-cidade" placeholder="Digite o nome da cidade">
+        <button class="botao-busca" onclick="cliqueinobotao()">
+            <img src="https://www.svgrepo.com/show/488200/find.svg" style="width: 20px;">
+        </button>
+    </div>
+    <div class="tempo">
+        <h2 class="cidade">Tempo em...</h2>
+        <p class="temp">--°C</p>
+        <div class="detalhes">
+            <img class="img-previsao" src="https://openweathermap.org/img/wn/04d.png" alt="icone-info">
+            <p class="texto-previsao">Nuvens Dispersas</p>
+        </div>
+        <p class="umidade">Umidade: --%</p>
+    </div>
+</div>
+   <script src="scriptprevisaodotempo.js"></script>
+</body>
+</html>
